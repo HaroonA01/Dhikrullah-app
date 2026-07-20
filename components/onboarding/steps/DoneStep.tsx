@@ -12,6 +12,8 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useTheme } from '@/context/ThemeContext';
 import { usePrefs } from '@/context/PrefsContext';
+import { setMeta } from '@/db/queries';
+import { META_KEY_QIBLA_BADGE_SEEN, META_KEY_WHATS_NEW_SEEN, WHATS_NEW_VERSION } from '@/constants/whatsNew';
 import { StepShell } from '@/components/onboarding/StepShell';
 import { PrimaryButton } from '@/components/onboarding/PrimaryButton';
 
@@ -49,8 +51,19 @@ export function DoneStep() {
   }));
   const summaryStyle = useAnimatedStyle(() => ({ opacity: summaryOpacity.value }));
 
-  const finish = () => {
+  const finish = async () => {
     markLocationPromptShown();
+    // New install: mark the current changelog as already seen (no "What's New"
+    // for the version they installed) and the Qibla tab bubble as seen (a brand
+    // new user doesn't need a "new" nudge on it).
+    try {
+      await Promise.all([
+        setMeta(META_KEY_WHATS_NEW_SEEN, WHATS_NEW_VERSION),
+        setMeta(META_KEY_QIBLA_BADGE_SEEN, '1'),
+      ]);
+    } catch {
+      // db not ready — worst case the prompt shows once; not critical
+    }
     router.replace('/(tabs)');
   };
 

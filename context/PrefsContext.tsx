@@ -47,6 +47,12 @@ const KEY_ENGLISH_TEXT_SIZE = 'prefs.englishTextSize';
 const KEY_NOTIF_SOUND = 'prefs.notifSound';
 const KEY_ALL_DAY_MINUTES = 'prefs.allDayMinutes';
 const KEY_TIMER_VISIBLE = 'prefs.timerVisible';
+const KEY_HIGHLIGHT_ENABLED = 'prefs.highlightEnabled';
+const KEY_AUTO_SCROLL_ENABLED = 'prefs.autoScrollEnabled';
+const KEY_AUDIO_SPEED = 'prefs.audioSpeed';
+
+export const AUDIO_SPEED_MIN = 0.5;
+export const AUDIO_SPEED_MAX = 3;
 
 export type NotifOffset = 0 | 10 | 30 | 60;
 
@@ -114,6 +120,12 @@ interface PrefsContextValue {
   setAllDayMinutes: (m: number) => void;
   timerVisible: boolean;
   setTimerVisible: (v: boolean) => void;
+  highlightEnabled: boolean;
+  setHighlightEnabled: (v: boolean) => void;
+  autoScrollEnabled: boolean;
+  setAutoScrollEnabled: (v: boolean) => void;
+  audioSpeed: number;
+  setAudioSpeed: (v: number) => void;
 }
 
 const PrefsContext = createContext<PrefsContextValue | null>(null);
@@ -137,6 +149,9 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [notifSound, setNS] = useState<NotifSoundId>('default');
   const [allDayMinutes, setADM] = useState(540); // 09:00
   const [timerVisible, setTV] = useState(true);
+  const [highlightEnabled, setHLE] = useState(true);
+  const [autoScrollEnabled, setASE] = useState(true);
+  const [audioSpeed, setASP] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
@@ -144,7 +159,7 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const tryHydrate = async () => {
       attempts += 1;
       try {
-        const [hi, hc, pm, mad, locStr, lps, wum, bbm, ne, no, af, ef, ts, ats, ets, ns, adm, tv] = await Promise.all([
+        const [hi, hc, pm, mad, locStr, lps, wum, bbm, ne, no, af, ef, ts, ats, ets, ns, adm, tv, hle, ase, asp] = await Promise.all([
           getMeta(KEY_HAPTIC_INDIV),
           getMeta(KEY_HAPTIC_COMPLETE),
           getMeta(KEY_PRAYER_METHOD),
@@ -163,6 +178,9 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           getMeta(KEY_NOTIF_SOUND),
           getMeta(KEY_ALL_DAY_MINUTES),
           getMeta(KEY_TIMER_VISIBLE),
+          getMeta(KEY_HIGHLIGHT_ENABLED),
+          getMeta(KEY_AUTO_SCROLL_ENABLED),
+          getMeta(KEY_AUDIO_SPEED),
         ]);
         if (cancelled) return;
         const hiVal = hi !== '0';
@@ -234,6 +252,14 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         // timerVisible: default true; only flip when explicitly stored as '0'.
         if (tv === '0') setTV(false);
         else if (tv === '1') setTV(true);
+        if (hle === '0') setHLE(false);
+        else if (hle === '1') setHLE(true);
+        if (ase === '0') setASE(false);
+        else if (ase === '1') setASE(true);
+        if (asp) {
+          const n = parseFloat(asp);
+          if (!isNaN(n)) setASP(Math.min(AUDIO_SPEED_MAX, Math.max(AUDIO_SPEED_MIN, n)));
+        }
         setHydrated(true);
       } catch {
         if (cancelled || attempts >= 20) {
@@ -352,6 +378,22 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setMeta(KEY_TIMER_VISIBLE, v ? '1' : '0').catch(() => {});
   }, []);
 
+  const setHighlightEnabled = useCallback((v: boolean) => {
+    setHLE(v);
+    setMeta(KEY_HIGHLIGHT_ENABLED, v ? '1' : '0').catch(() => {});
+  }, []);
+
+  const setAutoScrollEnabled = useCallback((v: boolean) => {
+    setASE(v);
+    setMeta(KEY_AUTO_SCROLL_ENABLED, v ? '1' : '0').catch(() => {});
+  }, []);
+
+  const setAudioSpeed = useCallback((v: number) => {
+    const c = Math.min(AUDIO_SPEED_MAX, Math.max(AUDIO_SPEED_MIN, v));
+    setASP(c);
+    setMeta(KEY_AUDIO_SPEED, String(c)).catch(() => {});
+  }, []);
+
   const value = useMemo<PrefsContextValue>(
     () => ({
       hydrated,
@@ -390,6 +432,12 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setAllDayMinutes,
       timerVisible,
       setTimerVisible,
+      highlightEnabled,
+      setHighlightEnabled,
+      autoScrollEnabled,
+      setAutoScrollEnabled,
+      audioSpeed,
+      setAudioSpeed,
     }),
     [
       hydrated,
@@ -428,6 +476,12 @@ export const PrefsProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setAllDayMinutes,
       timerVisible,
       setTimerVisible,
+      highlightEnabled,
+      setHighlightEnabled,
+      autoScrollEnabled,
+      setAutoScrollEnabled,
+      audioSpeed,
+      setAudioSpeed,
     ],
   );
 

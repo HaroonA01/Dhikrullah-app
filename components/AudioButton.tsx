@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
 import { Pause, Volume2, VolumeX } from 'lucide-react-native';
 import { useTheme } from '@/context/ThemeContext';
+import { usePrefs } from '@/context/PrefsContext';
+import { audioSync } from '@/lib/audioSync';
 
 interface Props {
   source?: AudioSource;
@@ -11,6 +13,7 @@ interface Props {
 
 export function AudioButton({ source, dhikrId }: Props) {
   const { palette } = useTheme();
+  const { audioSpeed } = usePrefs();
   const player = useAudioPlayer(source ?? null);
   const status = useAudioPlayerStatus(player);
 
@@ -39,6 +42,37 @@ export function AudioButton({ source, dhikrId }: Props) {
 
   const playing = status.playing;
   const disabled = !source;
+
+  // Apply the user's playback-speed preference (pitch-corrected). currentTime
+  // stays in media time, so the highlight timings remain valid at any speed.
+  useEffect(() => {
+    try {
+      player.shouldCorrectPitch = true;
+      player.setPlaybackRate(audioSpeed, 'high');
+    } catch {
+      // player may not be ready yet; re-applied when it/the speed changes
+    }
+  }, [audioSpeed, player]);
+
+  // Publish playback position for live word highlighting + auto-scroll.
+  useEffect(() => {
+    if (!playing) {
+      if (audioSync.get().dhikrId === dhikrId) audioSync.update({ playing: false });
+      return;
+    }
+    audioSync.update({ dhikrId, playing: true, positionMs: player.currentTime * 1000 });
+    const id = setInterval(() => {
+      audioSync.update({ dhikrId, playing: true, positionMs: player.currentTime * 1000 });
+    }, 60);
+    return () => clearInterval(id);
+  }, [playing, dhikrId, player]);
+
+  // Clear the shared state when this button unmounts (e.g. leaving the page).
+  useEffect(() => {
+    return () => {
+      if (audioSync.get().dhikrId === dhikrId) audioSync.stop();
+    };
+  }, [dhikrId]);
 
   const toggle = () => {
     if (!source) return;

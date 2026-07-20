@@ -1,5 +1,5 @@
 {
-  "contentVersion": 11,
+  "contentVersion": 12,
   "note": "Corrected copy — Quranic-grammar (tajweed) fixes per Uthmani rasm on Qur'ān passages, line breaks added at natural phrase boundaries, tashkeel/transliteration/translation cleanups. dhuhr/asr/maghrib/isha categories dropped (their content duplicates fajr-01..fajr-13; fajr-14 is the only fajr-specific addition).",
   "dhikrs": [
     {
@@ -369,14 +369,14 @@
     {
       "id": "morning-08",
       "categoryId": "morning",
-      "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
-      "transliteration": "Allahumma bika asbahna wa bika amsayna wa bika nahya wa bika namutu wa ilaykan-nushur",
-      "translation": "O Allah, by You we enter the morning, by You we enter the evening, by You we live, and by You we die, and to You is the resurrection",
+      "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+      "transliteration": "Allahumma bika asbahna wa bika amsayna wa bika nahya wa bika namutu wa ilaykal-masir",
+      "translation": "O Allah, by You we enter the morning, by You we enter the evening, by You we live, and by You we die, and to You is the return",
       "target": 1,
       "description": "Abu Hurairah (ra) said:\nThe Messenger of Allah (ﷺ) used to teach his Companions, saying: “When one of you reached the morning, then let him say: ‘O Allah, by You we enter the morning, and by You we enter the evening, and be You we live, and by You we died, and to You is the Return (Allāhumma bika aṣbaḥnā wa bika amsainā wa bika naḥyā wa bika namūtu wa ilaikal-maṣīr). And when he reaches the evening let him say: ‘O Allah, by You we enter the evening, and by You we enter the morning, and by You we live, and by You we die, and to You is the Resurrection (Allāhumma bika amsainā wa bika aṣbaḥnā wa bika naḥyā wa bika namūtu wa ilaikan-nushūr).’”",
       "reference": "Jami` at-Tirmidhi 3391",
       "grade": "Sahih",
-      "audioFilename": "allahumma-asbahna-ilaykan-nushur.mp3",
+      "audioFilename": "allahumma-asbahna-ilaykal-masir.mp3",
       "sortOrder": 7
     },
     {
@@ -486,9 +486,9 @@
     {
       "id": "evening-08",
       "categoryId": "evening",
-      "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
-      "transliteration": "Allahumma bika amsayna wa bika asbahna wa bika nahya wa bika namutu wa ilaykal-masir",
-      "translation": "O Allah, by You we enter the evening, by You we enter the morning, by You we live, and by You we die, and to You is the return",
+      "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      "transliteration": "Allahumma bika amsayna wa bika asbahna wa bika nahya wa bika namutu wa ilaykan-nushur",
+      "translation": "O Allah, by You we enter the evening, by You we enter the morning, by You we live, and by You we die, and to You is the resurrection",
       "target": 1,
       "description": "Abu Hurairah (ra) said:\nThe Messenger of Allah (ﷺ) used to teach his Companions, saying: “When one of you reached the morning, then let him say: ‘O Allah, by You we enter the morning, and by You we enter the evening, and be You we live, and by You we died, and to You is the Return (Allāhumma bika aṣbaḥnā wa bika amsainā wa bika naḥyā wa bika namūtu wa ilaikal-maṣīr). And when he reaches the evening let him say: ‘O Allah, by You we enter the evening, and by You we enter the morning, and by You we live, and by You we die, and to You is the Resurrection (Allāhumma bika amsainā wa bika aṣbaḥnā wa bika naḥyā wa bika namūtu wa ilaikan-nushūr).’”",
       "reference": "Jami` at-Tirmidhi 3391",

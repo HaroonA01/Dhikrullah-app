@@ -112,6 +112,9 @@ function NotificationTapHandler() {
       const categoryId = extractCategoryId(response);
       if (!categoryId) return;
       if (pendingDeepLink.isSplashDone()) {
+        // Reset to the tabs root first so the notification's dhikr page opens on
+        // top of Home (not stacked on a stale counter). Back then returns Home.
+        if (router.canDismiss()) router.dismissAll();
         router.push(`/counter/${categoryId}`);
       } else {
         pendingDeepLink.set(categoryId);
@@ -162,6 +165,7 @@ export default function RootLayout() {
                     <Stack.Screen name="(tabs)" />
                     <Stack.Screen name="(onboarding)" />
                     <Stack.Screen name="counter/[category]" />
+                    <Stack.Screen name="share" />
                   </Stack>
                 </CounterProvider>
               </FavouritesProvider>

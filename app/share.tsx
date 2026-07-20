@@ -1,11 +1,7 @@
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { HeartHandshake, Share2 } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { ChevronLeft, HeartHandshake, Share2 } from 'lucide-react-native';
 import { GradientBackground } from '@/components/GradientBackground';
 import { GlassCard } from '@/components/GlassCard';
 import { GeometricPattern } from '@/components/GeometricPattern';
@@ -35,6 +31,7 @@ function ShareButton({ label, onPress, palette }: { label: string; onPress: () =
 export default function ShareScreen() {
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   const shareApp = async () => {
     await shareAppInvite(SHARE_INVITE_MESSAGE);
@@ -48,12 +45,24 @@ export default function ShareScreen() {
       {/* Screen-level leaf accents */}
       <LeafCorner position="bottomLeft" size={180} opacity={0.20} />
 
-      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
-        <Text style={[styles.wordmark, { color: palette.accent }]}>DHIKRULLAH</Text>
-        <Text style={[styles.title, { color: palette.textDark }]}>Spread the Reward</Text>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
+        <Pressable
+          onPress={() => {
+            if (router.canGoBack()) router.back();
+            else router.replace('/(tabs)');
+          }}
+          style={styles.headerBtn}
+          hitSlop={12}
+        >
+          <ChevronLeft size={24} color={palette.accent} strokeWidth={2} />
+        </Pressable>
+        <View style={styles.headerText}>
+          <Text style={[styles.wordmark, { color: palette.accent }]}>DHIKRULLAH</Text>
+          <Text style={[styles.title, { color: palette.textDark }]}>Spread the Reward</Text>
+        </View>
       </View>
 
-      <View style={[styles.cardWrap, { paddingBottom: insets.bottom + 100 }]}>
+      <View style={[styles.cardWrap, { paddingBottom: insets.bottom + 24 }]}>
         <GlassCard style={[styles.card, { backgroundColor: palette.scheme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.72)' }]}>
           {/* Card-level leaf accents */}
           <LeafCorner position="topRight" size={108} opacity={0.28} />
@@ -87,7 +96,23 @@ export default function ShareScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  header: { paddingHorizontal: 20, paddingBottom: 16 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingBottom: 16,
+  },
+  headerBtn: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 20,
+  },
+  headerText: {
+    flex: 1,
+    marginLeft: 4,
+  },
   wordmark: { fontSize: 12, letterSpacing: 1.5, fontWeight: '600', opacity: 0.8 },
   title: { fontSize: 26, fontWeight: '700', marginTop: 2 },
   cardWrap: {

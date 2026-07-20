@@ -9,6 +9,8 @@ import type { Palette } from '@/constants/themes';
 export type HintKind = 'tap' | 'swipeH' | 'swipeV' | 'longPress' | null;
 export interface Rect { x: number; y: number; width: number; height: number; }
 
+export const COUNTER_TUTORIAL_TEST_MODE = false;
+
 export type CounterTutorialTargetId =
   | 'progressBar'
   | 'xOfY'
@@ -112,7 +114,7 @@ const STEPS: CounterTutorialStep[] = [
   {
     targetId: 'audioBtn',
     title: 'Listen along',
-    body: 'Tap the speaker to hear the dhikr recited aloud (where available).',
+    body: 'Tap the speaker to hear the dhikr recited aloud. The words highlight and scroll as it plays — adjust the speed or turn these off in Settings.',
     hint: 'tap',
   },
   {

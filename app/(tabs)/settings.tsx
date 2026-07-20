@@ -29,9 +29,12 @@ import {
   Compass,
   Coffee,
   Code,
+  Gauge,
   GraduationCap,
+  Highlighter,
   Mail,
   MapPin,
+  MoveVertical,
   Palette as PaletteIcon,
   Play,
   Scale,
@@ -47,10 +50,11 @@ import { runOnJS } from 'react-native-reanimated';
 import { GradientBackground } from '@/components/GradientBackground';
 import { SettingsSection } from '@/components/SettingsSection';
 import { SettingsRow } from '@/components/SettingsRow';
+import { SpeedSlider } from '@/components/SpeedSlider';
 import { ThemeSwatch } from '@/components/ThemeSwatch';
 import { CitySearchModal } from '@/components/CitySearchModal';
 import { useTheme, type Mode } from '@/context/ThemeContext';
-import { usePrefs, PRAYER_CATEGORY_IDS, type NotifOffset } from '@/context/PrefsContext';
+import { usePrefs, PRAYER_CATEGORY_IDS, AUDIO_SPEED_MIN, AUDIO_SPEED_MAX, type NotifOffset } from '@/context/PrefsContext';
 import { METHODS, type MethodId } from '@/lib/prayer';
 import { requestDeviceLocation, type LocationData } from '@/lib/location';
 import { requestNotificationPermission } from '@/lib/notifications';
@@ -139,7 +143,14 @@ export default function SettingsScreen() {
     setAllDayMinutes,
     timerVisible,
     setTimerVisible,
+    highlightEnabled,
+    setHighlightEnabled,
+    autoScrollEnabled,
+    setAutoScrollEnabled,
+    audioSpeed,
+    setAudioSpeed,
   } = usePrefs();
+  const [scrollLocked, setScrollLocked] = useState(false);
 
   const [methodPickerOpen, setMethodPickerOpen] = useState(false);
   const [locationPickerOpen, setLocationPickerOpen] = useState(false);
@@ -282,6 +293,7 @@ export default function SettingsScreen() {
           { paddingBottom: insets.bottom + 100 },
         ]}
         showsVerticalScrollIndicator={false}
+        scrollEnabled={!scrollLocked}
       >
         <SettingsSection title="Appearance">
           <SettingsRow
@@ -339,6 +351,54 @@ export default function SettingsScreen() {
                 onValueChange={setHapticsComplete}
                 trackColor={{ false: palette.glassBorder, true: palette.accent }}
                 thumbColor="#FFFFFF"
+              />
+            }
+          />
+        </SettingsSection>
+
+        <SettingsSection title="Audio">
+          <SettingsRow
+            label="Highlight text"
+            detail="Light up each word as the recitation plays"
+            Icon={Highlighter}
+            trailing={
+              <Switch
+                value={highlightEnabled}
+                onValueChange={setHighlightEnabled}
+                trackColor={{ false: palette.glassBorder, true: palette.accent }}
+                thumbColor="#FFFFFF"
+              />
+            }
+          />
+          <SettingsRow
+            label="Auto-scroll"
+            detail="Scroll the text to follow the recitation"
+            Icon={MoveVertical}
+            trailing={
+              <Switch
+                value={autoScrollEnabled}
+                onValueChange={setAutoScrollEnabled}
+                trackColor={{ false: palette.glassBorder, true: palette.accent }}
+                thumbColor="#FFFFFF"
+              />
+            }
+          />
+          <SettingsRow
+            label="Playback speed"
+            detail={`${audioSpeed.toFixed(audioSpeed % 1 === 0 ? 0 : 1)}× recitation speed`}
+            Icon={Gauge}
+            isLast
+            trailingBelow
+            trailing={
+              <SpeedSlider
+                value={audioSpeed}
+                min={AUDIO_SPEED_MIN}
+                max={AUDIO_SPEED_MAX}
+                step={0.1}
+                onChange={setAudioSpeed}
+                ticks={[0.5, 1, 1.5, 2, 2.5, 3]}
+                onSlidingStart={() => setScrollLocked(true)}
+                onSlidingEnd={() => setScrollLocked(false)}
               />
             }
           />
