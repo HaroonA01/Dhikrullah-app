@@ -1,0 +1,691 @@
+[
+ {
+  "id": "east-london-mosque",
+  "name": "East London Mosque",
+  "city": "London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.5176,
+  "lon": -0.0653,
+  "timezone": "Europe/London",
+  "website": "https://www.eastlondonmosque.org.uk",
+  "source": {
+   "type": "elm_html",
+   "url": "https://www.eastlondonmosque.org.uk"
+  }
+ },
+ {
+  "id": "london-central-mosque",
+  "name": "London Central Mosque (Regent's Park)",
+  "city": "London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.5287,
+  "lon": -0.1625,
+  "timezone": "Europe/London",
+  "website": "https://www.iccuk.org",
+  "source": {
+   "type": "pdf_columns",
+   "url": "https://www.iccuk.org/uploads/prayer-timetable/extra-1-pdf-kzw4mu.pdf",
+   "year": 2027
+  },
+  "sourceUrl": "https://www.iccuk.org/religious-services/prayer-timetable"
+ },
+ {
+  "id": "masjid-ayesha-tottenham",
+  "name": "Masjid Ayesha",
+  "city": "Tottenham, London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.5838,
+  "lon": -0.0763,
+  "timezone": "Europe/London",
+  "website": "https://masjidayesha.com",
+  "source": {
+   "type": "dpt",
+   "base": "https://masjidayesha.com"
+  }
+ },
+ {
+  "id": "wembley-central-masjid",
+  "name": "Wembley Central Masjid",
+  "city": "Wembley, London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.55,
+  "lon": -0.297,
+  "timezone": "Europe/London",
+  "website": "https://wembleycentralmasjid.co.uk",
+  "source": {
+   "type": "dpt",
+   "base": "https://wembleycentralmasjid.co.uk"
+  }
+ },
+ {
+  "id": "wimbledon-mosque",
+  "name": "Wimbledon Mosque",
+  "city": "Wimbledon, London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.428,
+  "lon": -0.198,
+  "timezone": "Europe/London",
+  "website": "https://wimbledonmosque.org",
+  "source": {
+   "type": "dpt",
+   "base": "https://wimbledonmosque.org"
+  }
+ },
+ {
+  "id": "hendon-mosque",
+  "name": "Hendon Mosque",
+  "city": "Hendon, London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.585,
+  "lon": -0.226,
+  "timezone": "Europe/London",
+  "website": "https://hendonmosque.co.uk",
+  "source": {
+   "type": "dpt",
+   "base": "https://hendonmosque.co.uk"
+  }
+ },
+ {
+  "id": "shah-jahan-mosque",
+  "name": "Shah Jahan Mosque",
+  "city": "Woking",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 51.3241,
+  "lon": -0.548,
+  "timezone": "Europe/London",
+  "website": "https://shahjahanmosque.org.uk",
+  "source": {
+   "type": "dpt",
+   "base": "https://shahjahanmosque.org.uk"
+  }
+ },
+ {
+  "id": "manchester-central-mosque",
+  "name": "Manchester Central Mosque (Victoria Park)",
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 53.4556,
+  "lon": -2.2194,
+  "timezone": "Europe/London",
+  "website": "https://manchestercentralmosque.org",
+  "source": {
+   "type": "dpt",
+   "base": "https://manchestercentralmosque.org"
+  }
+ },
+ {
+  "id": "glasgow-al-furqan-mosque",
+  "name": "Al-Furqan Mosque",
+  "city": "Glasgow",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "lat": 55.8715,
+  "lon": -4.2719,
+  "timezone": "Europe/London",
+  "website": "https://alfurqanmosque.com",
+  "source": {
+   "type": "dpt",
+   "base": "https://alfurqanmosque.com"
+  }
+ },
+ {
+  "id": "grande-mosquee-de-paris",
+  "name": "Grande Mosquée de Paris",
+  "city": "Paris",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 48.84238,
+  "lon": 2.35483,
+  "timezone": "Europe/Paris",
+  "website": "https://www.grandemosqueedeparis.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "grande-mosquee-de-paris"
+  },
+  "sourceUrl": "https://mawaqit.net/en/grande-mosquee-de-paris"
+ },
+ {
+  "id": "mosquee-addawa-paris",
+  "name": "Mosquée Addawa",
+  "city": "Paris",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 48.887,
+  "lon": 2.37,
+  "timezone": "Europe/Paris",
+  "website": "https://www.mosqueeaddawa.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "mosquee-addawa-msjd-ld-w-paris"
+  },
+  "sourceUrl": "https://mawaqit.net/en/mosquee-addawa-msjd-ld-w-paris"
+ },
+ {
+  "id": "grande-mosquee-de-lyon",
+  "name": "Grande Mosquée de Lyon",
+  "city": "Lyon",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 45.73682,
+  "lon": 4.89022,
+  "timezone": "Europe/Paris",
+  "website": "https://mosquee-lyon.org",
+  "source": {
+   "type": "mawaqit",
+   "slug": "grande-mosquee-de-lyon-lyon-69008-france"
+  },
+  "sourceUrl": "https://mawaqit.net/en/grande-mosquee-de-lyon-lyon-69008-france"
+ },
+ {
+  "id": "grande-mosquee-evry",
+  "name": "Grande Mosquée d'Évry-Courcouronnes",
+  "city": "Évry-Courcouronnes",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 48.62623,
+  "lon": 2.42218,
+  "timezone": "Europe/Paris",
+  "website": "https://mosquee-evry.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "mosquee-evry"
+  },
+  "sourceUrl": "https://mawaqit.net/en/mosquee-evry"
+ },
+ {
+  "id": "grande-mosquee-villeneuve-dascq",
+  "name": "Grande Mosquée de Villeneuve-d'Ascq",
+  "city": "Villeneuve-d'Ascq",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 50.62571,
+  "lon": 3.13645,
+  "timezone": "Europe/Paris",
+  "website": "https://leciv.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "leciv-villeneuve-dascq-59650-france"
+  },
+  "sourceUrl": "https://mawaqit.net/en/leciv-villeneuve-dascq-59650-france"
+ },
+ {
+  "id": "mosquee-badr-lille",
+  "name": "Mosquée Badr",
+  "city": "Lille",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 50.61922,
+  "lon": 3.06438,
+  "timezone": "Europe/Paris",
+  "website": "http://www.mosqueebadr.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "mosquee-badr-msjd-bdr-lille-59000-france"
+  },
+  "sourceUrl": "https://mawaqit.net/en/mosquee-badr-msjd-bdr-lille-59000-france"
+ },
+ {
+  "id": "mosquee-assalam-nantes",
+  "name": "Mosquée Assalam",
+  "city": "Nantes",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 47.21967,
+  "lon": -1.51829,
+  "timezone": "Europe/Paris",
+  "website": "http://www.mosquee-de-nantes.com",
+  "source": {
+   "type": "mawaqit",
+   "slug": "mosquee-assalam-nantes-2"
+  },
+  "sourceUrl": "https://mawaqit.net/en/mosquee-assalam-nantes-2"
+ },
+ {
+  "id": "grande-mosquee-de-metz",
+  "name": "Grande Mosquée de Metz",
+  "city": "Metz",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 49.11836,
+  "lon": 6.18904,
+  "timezone": "Europe/Paris",
+  "website": "https://mosqueemetz.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "grande-mosquee-de-metz-metz"
+  },
+  "sourceUrl": "https://mawaqit.net/en/grande-mosquee-de-metz-metz"
+ },
+ {
+  "id": "mosquee-bourg-en-bresse",
+  "name": "Centre Culturel Islamique de Bourg-en-Bresse",
+  "city": "Bourg-en-Bresse",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 46.20557,
+  "lon": 5.24779,
+  "timezone": "Europe/Paris",
+  "website": "https://www.mosqueebourgenbresse.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "centre-culturel-islamique-bourg-en-bresse"
+  },
+  "sourceUrl": "https://mawaqit.net/en/centre-culturel-islamique-bourg-en-bresse"
+ },
+ {
+  "id": "grande-mosquee-orly",
+  "name": "Grande Mosquée d'Orly",
+  "city": "Orly",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 48.751,
+  "lon": 2.41325,
+  "timezone": "Europe/Paris",
+  "website": "https://ascm-orly.fr",
+  "source": {
+   "type": "mawaqit",
+   "slug": "mosquee-d-orly"
+  },
+  "sourceUrl": "https://mawaqit.net/en/mosquee-d-orly"
+ },
+ {
+  "id": "institut-ibn-badis-nanterre",
+  "name": "Institut Ibn Badis",
+  "city": "Nanterre",
+  "country": "France",
+  "countryCode": "FR",
+  "lat": 48.88624,
+  "lon": 2.21686,
+  "timezone": "Europe/Paris",
+  "website": "https://www.institutibnbadis.com",
+  "source": {
+   "type": "mawaqit",
+   "slug": "institut-ibn-badis-nanterre-92000-france"
+  },
+  "sourceUrl": "https://mawaqit.net/en/institut-ibn-badis-nanterre-92000-france"
+ },
+ {
+  "id": "ccim-martinique",
+  "name": "Centre Culturel Islamique de Martinique",
+  "city": "Fort-de-France",
+  "country": "Martinique",
+  "countryCode": "MQ",
+  "lat": 14.62383,
+  "lon": -61.0718,
+  "timezone": "America/Martinique",
+  "website": "https://ccim.mq",
+  "source": {
+   "type": "mawaqit",
+   "slug": "centre-culturel-islamique-de-martinique-fort-de-france-97234-martinique"
+  },
+  "sourceUrl": "https://mawaqit.net/en/centre-culturel-islamique-de-martinique-fort-de-france-97234-martinique"
+ },
+ {
+  "id": "blauwe-moskee-amsterdam",
+  "name": "Blauwe Moskee",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "countryCode": "NL",
+  "lat": 52.34838,
+  "lon": 4.83143,
+  "timezone": "Europe/Amsterdam",
+  "website": "https://blauwemoskee.nl",
+  "source": {
+   "type": "mawaqit",
+   "slug": "blauwe-amsterdam"
+  },
+  "sourceUrl": "https://mawaqit.net/en/blauwe-amsterdam"
+ },
+ {
+  "id": "ulu-moskee-utrecht",
+  "name": "Ulu Moskee",
+  "city": "Utrecht",
+  "country": "Netherlands",
+  "countryCode": "NL",
+  "lat": 52.09186,
+  "lon": 5.1044,
+  "timezone": "Europe/Amsterdam",
+  "website": "https://www.ulumoskee.nl",
+  "source": {
+   "type": "mawaqit",
+   "slug": "utrecht-ulu-moskee-utrecht-3531-bx-netherlands"
+  },
+  "sourceUrl": "https://mawaqit.net/en/utrecht-ulu-moskee-utrecht-3531-bx-netherlands"
+ },
+ {
+  "id": "moskee-faizul-islam-den-haag",
+  "name": "Moskee Faizul-Islam",
+  "city": "The Hague",
+  "country": "Netherlands",
+  "countryCode": "NL",
+  "lat": 52.0698,
+  "lon": 4.2797,
+  "timezone": "Europe/Amsterdam",
+  "website": "https://faizul-islam.nl",
+  "source": {
+   "type": "dpt",
+   "base": "https://faizul-islam.nl"
+  }
+ },
+ {
+  "id": "masjid-bilal-heilbronn",
+  "name": "Masjid Bilal",
+  "city": "Heilbronn",
+  "country": "Germany",
+  "countryCode": "DE",
+  "lat": 49.15148,
+  "lon": 9.22388,
+  "timezone": "Europe/Berlin",
+  "website": "https://bilal-verein.de",
+  "source": {
+   "type": "mawaqit",
+   "slug": "masjid-bilal-heilbronn"
+  },
+  "sourceUrl": "https://mawaqit.net/en/masjid-bilal-heilbronn"
+ },
+ {
+  "id": "al-huda-mosque-budapest",
+  "name": "Al-Huda Mosque",
+  "city": "Budapest",
+  "country": "Hungary",
+  "countryCode": "HU",
+  "lat": 47.49303,
+  "lon": 19.08553,
+  "timezone": "Europe/Budapest",
+  "website": "https://iszlam.com/al-huda-mecset-budapest/",
+  "source": {
+   "type": "mawaqit",
+   "slug": "huda-budapest"
+  },
+  "sourceUrl": "https://mawaqit.net/en/huda-budapest"
+ },
+ {
+  "id": "islamic-society-of-boston",
+  "name": "Islamic Society of Boston Cultural Center",
+  "city": "Boston, MA",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 42.3309,
+  "lon": -71.0934,
+  "timezone": "America/New_York",
+  "website": "https://isbcc.org",
+  "source": {
+   "type": "masjidal",
+   "masjid_id": "zVKp9PLP"
+  }
+ },
+ {
+  "id": "dar-al-hijrah",
+  "name": "Dar Al-Hijrah Islamic Center",
+  "city": "Falls Church, VA",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 38.8615,
+  "lon": -77.1469,
+  "timezone": "America/New_York",
+  "website": "https://hijrah.org",
+  "source": {
+   "type": "dpt",
+   "base": "https://hijrah.org"
+  }
+ },
+ {
+  "id": "islamic-center-of-union-county",
+  "name": "Islamic Center of Union County",
+  "city": "Union, NJ",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 40.701,
+  "lon": -74.287,
+  "timezone": "America/New_York",
+  "website": "https://www.icucnj.com",
+  "source": {
+   "type": "mawaqit",
+   "slug": "islamic-center-of-union-county-union-07083-united-states"
+  },
+  "sourceUrl": "https://mawaqit.net/en/islamic-center-of-union-county-union-07083-united-states"
+ },
+ {
+  "id": "mosque-foundation",
+  "name": "Mosque Foundation",
+  "city": "Bridgeview, IL",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 41.7228,
+  "lon": -87.8029,
+  "timezone": "America/Chicago",
+  "website": "https://mosquefoundation.org",
+  "source": {
+   "type": "masjidal",
+   "masjid_id": "pQKM3ABE"
+  }
+ },
+ {
+  "id": "islamic-foundation-north",
+  "name": "Islamic Foundation North",
+  "city": "Libertyville, IL",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 42.3281,
+  "lon": -87.9131,
+  "timezone": "America/Chicago",
+  "website": "https://ifnonline.com",
+  "source": {
+   "type": "masjidal",
+   "masjid_id": "6adJxLkx"
+  }
+ },
+ {
+  "id": "islamic-center-of-irving",
+  "name": "Islamic Center of Irving",
+  "city": "Irving, TX",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 32.8432,
+  "lon": -97.0106,
+  "timezone": "America/Chicago",
+  "website": "https://www.irvingmasjid.org",
+  "source": {
+   "type": "dpt",
+   "base": "https://www.irvingmasjid.org"
+  }
+ },
+ {
+  "id": "american-muslim-institute-omaha",
+  "name": "American Muslim Institute",
+  "city": "Omaha, NE",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 41.2436,
+  "lon": -96.1184,
+  "timezone": "America/Chicago",
+  "website": "https://amiomaha.org",
+  "source": {
+   "type": "masjidal",
+   "masjid_id": "PAPyprdJ"
+  }
+ },
+ {
+  "id": "idriss-mosque-seattle",
+  "name": "Idriss Mosque",
+  "city": "Seattle, WA",
+  "country": "United States",
+  "countryCode": "US",
+  "lat": 47.7087,
+  "lon": -122.3128,
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.idrismosque.com",
+  "source": {
+   "type": "masjidal",
+   "masjid_id": "keLQjWAM"
+  }
+ },
+ {
+  "id": "ummah-masjid-halifax",
+  "name": "Ummah Masjid",
+  "city": "Halifax",
+  "country": "Canada",
+  "countryCode": "CA",
+  "lat": 44.65059,
+  "lon": -63.5978,
+  "timezone": "America/Halifax",
+  "website": "https://www.ummahmasjid.ca",
+  "source": {
+   "type": "mawaqit",
+   "slug": "ummah-masjid-and-community-centre-halifax"
+  },
+  "sourceUrl": "https://mawaqit.net/en/ummah-masjid-and-community-centre-halifax"
+ },
+ {
+  "id": "mezquita-as-salam-santiago",
+  "name": "Mezquita As-Salam",
+  "city": "Santiago",
+  "country": "Chile",
+  "countryCode": "CL",
+  "lat": -33.451,
+  "lon": -70.599,
+  "timezone": "America/Santiago",
+  "website": "https://centroislamicodechile.cl",
+  "source": {
+   "type": "mawaqit",
+   "slug": "mezquita-as-salam-santiago-7770353-chile-1"
+  },
+  "sourceUrl": "https://mawaqit.net/en/mezquita-as-salam-santiago-7770353-chile-1"
+ },
+ {
+  "id": "masjid-negara",
+  "name": "Masjid Negara (National Mosque)",
+  "city": "Kuala Lumpur",
+  "country": "Malaysia",
+  "countryCode": "MY",
+  "lat": 3.142,
+  "lon": 101.6919,
+  "timezone": "Asia/Kuala_Lumpur",
+  "website": "https://www.masjidnegara.gov.my",
+  "source": {
+   "type": "jakim",
+   "zone": "WLY01"
+  },
+  "sourceUrl": "https://www.e-solat.gov.my"
+ },
+ {
+  "id": "masjid-putra",
+  "name": "Masjid Putra",
+  "city": "Putrajaya",
+  "country": "Malaysia",
+  "countryCode": "MY",
+  "lat": 2.936,
+  "lon": 101.6896,
+  "timezone": "Asia/Kuala_Lumpur",
+  "website": "https://www.masjidputra.gov.my",
+  "source": {
+   "type": "jakim",
+   "zone": "WLY01"
+  },
+  "sourceUrl": "https://www.e-solat.gov.my"
+ },
+ {
+  "id": "masjid-sultan-salahuddin-abdul-aziz-shah",
+  "name": "Masjid Sultan Salahuddin Abdul Aziz Shah",
+  "city": "Shah Alam",
+  "country": "Malaysia",
+  "countryCode": "MY",
+  "lat": 3.0787,
+  "lon": 101.5208,
+  "timezone": "Asia/Kuala_Lumpur",
+  "website": "https://www.mssaas.gov.my",
+  "source": {
+   "type": "jakim",
+   "zone": "SGR01"
+  },
+  "sourceUrl": "https://www.e-solat.gov.my"
+ },
+ {
+  "id": "hansfield-islamic-cultural-centre",
+  "name": "Hansfield Islamic Cultural Centre",
+  "city": "Dublin",
+  "country": "Ireland",
+  "countryCode": "IE",
+  "lat": 53.39022,
+  "lon": -6.44025,
+  "timezone": "Europe/Dublin",
+  "website": "https://mawaqit.net/en/m/hansfield-islamic-community-centre-dublin-d15yf9p-ireland",
+  "source": {
+   "type": "mawaqit",
+   "slug": "m/hansfield-islamic-community-centre-dublin-d15yf9p-ireland"
+  },
+  "sourceUrl": "https://mawaqit.net/en/m/hansfield-islamic-community-centre-dublin-d15yf9p-ireland"
+ },
+ {
+  "id": "lucan-islamic-centre",
+  "name": "Lucan Islamic Centre of Ireland",
+  "city": "Dublin",
+  "country": "Ireland",
+  "countryCode": "IE",
+  "lat": 53.34103,
+  "lon": -6.41071,
+  "timezone": "Europe/Dublin",
+  "website": "https://mawaqit.net/en/m/lucan-islamic-centre-of-ireland-dublin-k78-v650-ireland",
+  "source": {
+   "type": "mawaqit",
+   "slug": "m/lucan-islamic-centre-of-ireland-dublin-k78-v650-ireland"
+  },
+  "sourceUrl": "https://mawaqit.net/en/m/lucan-islamic-centre-of-ireland-dublin-k78-v650-ireland"
+ },
+ {
+  "id": "grande-mosquee-de-bruxelles",
+  "name": "La Grande Mosquée de Bruxelles",
+  "city": "Brussels",
+  "country": "Belgium",
+  "countryCode": "BE",
+  "lat": 50.84139,
+  "lon": 4.39048,
+  "timezone": "Europe/Brussels",
+  "website": "https://mawaqit.net/en/m/gmb",
+  "source": {
+   "type": "mawaqit",
+   "slug": "m/gmb"
+  },
+  "sourceUrl": "https://mawaqit.net/en/m/gmb"
+ },
+ {
+  "id": "mosquee-al-jadid-bruxelles",
+  "name": "Mosquée Al-Jadid",
+  "city": "Brussels",
+  "country": "Belgium",
+  "countryCode": "BE",
+  "lat": 50.84153,
+  "lon": 4.3422,
+  "timezone": "Europe/Brussels",
+  "website": "https://mawaqit.net/en/m/mosquee-al-jadid-bruxelles-1000-belgium",
+  "source": {
+   "type": "mawaqit",
+   "slug": "m/mosquee-al-jadid-bruxelles-1000-belgium"
+  },
+  "sourceUrl": "https://mawaqit.net/en/m/mosquee-al-jadid-bruxelles-1000-belgium"
+ },
+ {
+  "id": "ditib-eller-fatih-camii-dusseldorf",
+  "name": "DITIB Eller Fatih Camii",
+  "city": "Düsseldorf",
+  "country": "Germany",
+  "countryCode": "DE",
+  "lat": 51.2041,
+  "lon": 6.84139,
+  "timezone": "Europe/Berlin",
+  "website": "https://mawaqit.net/en/m/ditib-eller-fatih-camii-dusseldorf-dusseldorf-40231-germany",
+  "source": {
+   "type": "mawaqit",
+   "slug": "m/ditib-eller-fatih-camii-dusseldorf-dusseldorf-40231-germany"
+  },
+  "sourceUrl": "https://mawaqit.net/en/m/ditib-eller-fatih-camii-dusseldorf-dusseldorf-40231-germany"
+ }
+]
