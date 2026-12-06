@@ -16,12 +16,22 @@ Supported source types:
     dpt       WordPress "Daily Prayer Time for Mosques" plugin REST API
               (<site>/wp-json/dpt/v1/prayertime?filter=year). Current year only.
     masjidal  Masjidal public time-range API (supports future years).
-    mawaqit   Mosque page on mawaqit.net, which embeds the mosque's yearly
-              calendar (no specific year; the mosque's standing timetable).
+    mawaqit   FROZEN: mawaqit.net's robots.txt opts out of AI crawlers, so these
+              are never re-fetched; previously built files are kept as-is.
+    muis      Singapore's official MUIS timetable (data.gov.sg open data),
+              followed by every mosque in Singapore.
+    jakim     Malaysia's official JAKIM e-Solat timetable for the mosque's zone.
+    kemenag   Indonesia's official Kemenag (SIHAT) timetable for the mosque's city.
+    muftyat   Kazakhstan's official timetable (muftyat.kz) for the mosque's location.
+    acju      Sri Lanka's ACJU standing timetable (monthly PDFs per region).
     static    A JSON file already in the repo in the per-day format, e.g. the
               East London Mosque timetable parsed from its PDF.
 
 Only start ("begins") times are kept, never jamaat times.
+
+Every timetable is checked against astronomy (sunrise, sunset and solar noon
+computed for the mosque's coordinates and timezone); one that disagrees, e.g.
+wrong year, DST slip, wrong location or typos, is rejected.
 """
 
 from __future__ import annotations
@@ -33,8 +43,11 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
+import math
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -268,10 +281,117 @@ def fetch_jakim(src: dict) -> tuple[int, dict]:
     return year, days
 
 
+def fetch_muis(src: dict) -> tuple[int, dict]:
+    """Singapore MUIS timetable from data.gov.sg; newest published year wins."""
+    for year in (TARGET_YEAR, TARGET_YEAR - 1):
+        rid = src["resources"].get(str(year))
+        if not rid:
+            continue
+        url = f"https://data.gov.sg/api/action/datastore_search?resource_id={rid}&limit=400"
+        rows = json.loads(http_get(url))["result"]["records"]
+        if rows:
+            break
+    else:
+        raise ValueError("no MUIS data")
+    days = {}
+    for r in rows:
+        d = dt.date.fromisoformat(r["Date"])
+        days[d.strftime("%m-%d")] = {
+            "fajr": hhmm(r["Subuh"]), "sunrise": hhmm(r["Syuruk"]),
+            "dhuhr": pm12(hhmm(r["Zohor"]), "dhuhr"), "asr": pm12(hhmm(r["Asar"]), "asr"),
+            "maghrib": pm12(hhmm(r["Maghrib"]), "maghrib"), "isha": pm12(hhmm(r["Isyak"]), "isha"),
+        }
+    return year, days
+
+
+def fetch_kemenag(src: dict) -> tuple[int, dict]:
+    """Indonesia's official timetable (Kemenag SIHAT), per city/regency."""
+    base = "https://bimasislam.kemenag.go.id/api/sihat"
+    q = urllib.parse.quote
+    provs = json.loads(http_get(f"{base}/provinsi"))["data"]
+    prov = next(p["id"] for p in provs if p["name"].strip().upper() == src["prov"])
+    kabs = json.loads(http_get(f"{base}/kabko?prov={q(prov)}"))["data"]
+    kab = next(k["id"] for k in kabs if k["name"].strip().upper() == src["kabko"])
+    for year in (TARGET_YEAR, TARGET_YEAR - 1):
+        days = {}
+        for month in range(1, 13):
+            raw = json.loads(http_get(f"{base}/jadwal?prov={q(prov)}&kabko={q(kab)}&thn={year}&bln={month:02d}"))
+            for date, r in (raw.get("data") or {}).items():
+                days[date[5:]] = {
+                    "fajr": hhmm(r["subuh"]), "sunrise": hhmm(r["terbit"]), "dhuhr": hhmm(r["dzuhur"]),
+                    "asr": hhmm(r["ashar"]), "maghrib": hhmm(r["maghrib"]), "isha": hhmm(r["isya"]),
+                }
+            time.sleep(0.3)
+        if len(days) >= 365:
+            return year, days
+    raise ValueError("no Kemenag data")
+
+
+def fetch_muftyat(src: dict) -> tuple[int, dict]:
+    """Kazakhstan's official timetable (Spiritual Administration of Muslims, muftyat.kz)."""
+    for year in (TARGET_YEAR, TARGET_YEAR - 1):
+        raw = json.loads(http_get(f"https://api.muftyat.kz/prayer-times/{year}/{src['lat']}/{src['lon']}"))
+        rows = raw.get("result") or []
+        if len(rows) >= 365:
+            break
+    else:
+        raise ValueError("no Muftyat data")
+    days = {}
+    for r in rows:
+        days[r["Date"][5:]] = {
+            "fajr": hhmm(r["fajr"]), "sunrise": hhmm(r["sunrise"]), "dhuhr": hhmm(r["dhuhr"]),
+            "asr": hhmm(r["asr"]), "maghrib": hhmm(r["maghrib"]), "isha": hhmm(r["isha"]),
+        }
+    return year, days
+
+
+def ampm(t: str) -> str:
+    """'5:07 PM' -> '17:07'."""
+    m = re.match(r"\s*(\d{1,2}):(\d{2})\s*([AP])M", t, re.I)
+    h, mi, ap = int(m.group(1)), int(m.group(2)), m.group(3).upper()
+    h = h % 12 + (12 if ap == "P" else 0)
+    return f"{h:02d}:{mi:02d}"
+
+
+def fetch_acju(src: dict) -> tuple[None, dict]:
+    """Sri Lanka: All Ceylon Jamiyyathul Ulama's standing timetable, one PDF
+    per region per month (no year: it repeats annually; no DST in Sri Lanka)."""
+    import io
+    from pypdf import PdfReader
+    abbr = {m[:3]: i for i, m in enumerate(MONTHS, start=1)}
+    days = {}
+    for month in range(1, 13):
+        req = urllib.request.Request(f"{src['base']}{src['zone']}-{month}.pdf", headers={"User-Agent": UA})
+        text = "\n".join(pg.extract_text() for pg in PdfReader(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).pages)
+        for line in text.splitlines():
+            # Rows are "1-Jan ..." or (some months) "Jun-1 ...".
+            m = re.match(r"\s*(\d{1,2})-([A-Za-z]{3})\s+(.*)", line)
+            m2 = re.match(r"\s*([A-Za-z]{3})-(\d{1,2})\s+(.*)", line)
+            if m2:
+                m = m2
+                day, mon, rest = int(m2.group(2)), m2.group(1), m2.group(3)
+            elif m:
+                day, mon, rest = int(m.group(1)), m.group(2), m.group(3)
+            else:
+                continue
+            t = re.findall(r"\d{1,2}:\d{2}\s*[AP]M", rest, re.I)
+            if len(t) < 7:
+                continue
+            t = [ampm(x) for x in t[:7]]
+            days[f"{abbr[mon.title()]:02d}-{day:02d}"] = {
+                "fajr": t[0], "sunrise": t[1], "dhuhr": t[2], "asr": t[3],
+                "asrHanafi": t[4], "maghrib": t[5], "isha": t[6],
+            }
+        time.sleep(0.5)
+    return None, days
+
+
 FETCHERS = {
     "dpt": fetch_dpt, "masjidal": fetch_masjidal, "mawaqit": fetch_mawaqit,
     "static": fetch_static, "elm_html": fetch_elm_html, "mptt": fetch_mptt,
-    "pdf_columns": fetch_pdf_columns, "jakim": fetch_jakim,
+    "pdf_columns": fetch_pdf_columns, "jakim": fetch_jakim, "muis": fetch_muis,
+    "kemenag": fetch_kemenag,
+    "muftyat": fetch_muftyat, "acju": fetch_acju,
 }
 
 
@@ -325,6 +445,55 @@ def validate(days: dict) -> list[str]:
     return errs
 
 
+def solar_events(lat: float, lon: float, tz: str, date: dt.date) -> tuple[float, float, float]:
+    """(sunrise, solar noon, sunset) in local minutes from midnight (NOAA)."""
+    n = date.timetuple().tm_yday
+    g = 2 * math.pi / 365 * (n - 1)
+    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g)
+                    - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    decl = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+            + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    off = ZoneInfo(tz).utcoffset(dt.datetime(date.year, date.month, date.day, 12)).total_seconds() / 60
+    noon = 720 - 4 * lon - eqt + off
+    phi = math.radians(lat)
+    cos_h = (math.cos(math.radians(90.833)) / (math.cos(phi) * math.cos(decl))
+             - math.tan(phi) * math.tan(decl))
+    if not -1 <= cos_h <= 1:
+        return float("nan"), noon, float("nan")
+    h = math.degrees(math.acos(cos_h)) * 4
+    return noon - h, noon, noon + h
+
+
+# Allowed (published - astronomical) minutes. Mosques add a few minutes'
+# safety margin to Maghrib/Dhuhr and sometimes subtract from sunrise.
+ASTRO_LIMITS = {"sunrise": (-9, 6), "dhuhr": (-3, 20), "maghrib": (-4, 12)}
+
+
+def astro_check(days: dict, s: dict) -> tuple[list[str], dict]:
+    """Compare each day with computed sunrise / solar noon / sunset.
+    Returns (errors, median offsets). Fails if >4% of days are off."""
+    bad, offs = [], {k: [] for k in ASTRO_LIMITS}
+    year = TARGET_YEAR
+    for k, e in days.items():
+        mth, d = (int(x) for x in k.split("-"))
+        if (mth, d) == (2, 29):
+            continue
+        rise, noon, sset = solar_events(s["lat"], s["lon"], s["timezone"], dt.date(year, mth, d))
+        for key, ref in (("sunrise", rise), ("dhuhr", noon), ("maghrib", sset)):
+            if math.isnan(ref):
+                continue
+            diff = to_min(e[key]) - ref
+            offs[key].append(diff)
+            lo, hi = ASTRO_LIMITS[key]
+            if not lo <= diff <= hi:
+                bad.append(f"{k} {key} {e[key]} ({diff:+.0f}m)")
+    med = {k: round(sorted(v)[len(v) // 2], 1) for k, v in offs.items() if v}
+    errs = []
+    if len(bad) > 0.04 * len(days) * 3:
+        errs.append(f"astronomy mismatch on {len(bad)} values, e.g. {bad[:3]}; median offsets {med}")
+    return errs, med
+
+
 def finalise_asr(days: dict) -> str:
     """Return 'both' if a distinct Hanafi Asr is published, else drop it."""
     distinct = any(e.get("asrHanafi") and e["asrHanafi"] != e["asr"] for e in days.values())
@@ -339,7 +508,7 @@ def finalise_asr(days: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "data" / "mosques"))
+    ap.add_argument("--out", default=str(ROOT))
     ap.add_argument("--only", default="")
     args = ap.parse_args()
     out = Path(args.out)
@@ -350,7 +519,7 @@ def main() -> None:
     index, failed = [], []
 
     for s in sources:
-        if only and s["id"] not in only:
+        if s["source"]["type"] == "mawaqit" or (only and s["id"] not in only):
             # keep previously built entry in the index
             prev = out / "data" / f"{s['id']}.json"
             if prev.exists():
@@ -374,6 +543,9 @@ def main() -> None:
             errs = validate(days)
             if errs:
                 raise ValueError("; ".join(errs[:3]))
+            errs, med = astro_check(days, s)
+            if errs:
+                raise ValueError(errs[0])
             asr_mode = finalise_asr(days)
         except Exception as e:  # noqa: BLE001
             failed.append((s["id"], str(e)[:160]))
@@ -396,7 +568,7 @@ def main() -> None:
         }
         (out / "data" / f"{s['id']}.json").write_text(json.dumps(rec, separators=(",", ":")))
         index.append({k: rec[k] for k in INDEX_KEYS})
-        print(f"ok   {s['id']:40s} {coverage:7s} asr={asr_mode}")
+        print(f"ok   {s['id']:40s} {coverage:7s} asr={asr_mode} astro={med}")
 
     index.sort(key=lambda m: (m["country"], m["city"], m["name"]))
     version = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")

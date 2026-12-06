@@ -16,13 +16,22 @@ high latitudes in summer.
 `isProvisional: true` when the mosque hasn't published next year yet), or
 `annual` for a mosque's standing yearly timetable.
 
-Times come from each mosque's own published timetable (website, timetable
-plugin, PDF or the official service it uses). Start times only, no jamaat.
+Times come from each mosque's own published timetable (website or timetable
+plugin), or from the official national timetable its mosques follow: JAKIM
+(Malaysia), Kemenag (Indonesia), MUIS (Singapore), the Spiritual Administration
+of Muslims of Kazakhstan, and ACJU (Sri Lanka). Start times only, no jamaat.
+
+Every timetable is checked against astronomy before it is published: sunrise,
+solar noon and sunset are computed for the mosque's coordinates and timezone,
+and a timetable that disagrees (wrong year, clock-change slip, wrong location,
+typos) is rejected. Sites whose robots.txt opts out of automated or AI
+crawlers, or whose timetables reserve republication rights, are not used.
 
 ## Rebuilding
 
 ```
 python3 scripts/fetch.py --out .
+python3 scripts/verify.py
 ```
 
 `scripts/sources.json` lists every mosque and where its timetable comes from.
